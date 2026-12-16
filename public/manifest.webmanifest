@@ -1,9 +1,9 @@
 {
   "name": "SoundSwipe",
   "short_name": "SoundSwipe",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0F0F10",
   "theme_color": "#0F0F10",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
