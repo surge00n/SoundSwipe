@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.unslop-backup/
+
+# Secretos y config local
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs y sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
