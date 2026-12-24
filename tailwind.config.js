@@ -6,7 +6,7 @@ export default {
       colors: {
         // Graphite ramp. Surfaces stay neutral; the covers carry the color.
         deep: '#0f0f10',
-        canvas: '#141415',
+        canvas: '#07070a',
         surface: '#19191b',
         raised: '#232325',
         hover: '#2b2b2e',
@@ -15,8 +15,8 @@ export default {
         soft: '#a1a1a6',
         muted: '#85858b',
         // The one accent: SoundSwipe pink. Primary action, selection, match rate.
-        pink: '#ff2e93',
-        'pink-hover': '#ff4fa5',
+        pink: '#ff227a',
+        'pink-hover': '#ff4a93',
         positive: '#4cc38a',
         negative: '#e5484d',
         // Printed split sheet.
@@ -38,6 +38,7 @@ export default {
         sans: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
         display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
         mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
+        logo: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
       },
       transitionTimingFunction: {
         out: 'cubic-bezier(0.22, 1, 0.36, 1)',

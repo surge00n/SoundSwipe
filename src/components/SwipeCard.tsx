@@ -6,7 +6,10 @@ import { useStore } from '../store/useStore'
 import Artwork from './Artwork'
 import AudioWaveform from './AudioWaveform'
 import Spectrum from './Spectrum'
-import { Fact, ROLE_NAME, SIDES, SideMark, Stamp } from './ui'
+import { AudioLines } from 'lucide-react'
+import { useEngine } from '../audio/useEngine'
+import { ROLE_NAME, SIDES, SideMark, Stamp } from './ui'
+import TagBarcode, { tagCode } from './TagBarcode'
 
 export interface SwipeCardHandle {
   fling: (v: Verdict) => Promise<void>
@@ -38,6 +41,10 @@ const SwipeCard = forwardRef<SwipeCardHandle, Props>(function SwipeCard({ profil
   const key = `${profile.id}:${trackIdx}`
   const rate = matchRate(profile, tags)
   const vocal = profile.role === 'vocalist'
+  const side = SIDES[trackIdx] ?? String(trackIdx + 1)
+  const { key: playingKey, playing } = useEngine()
+  const live = playing && playingKey === key
+  const tag = tagCode({ code: profile.code, bpm: track.recipe.bpm, name: profile.name, side })
 
   const fling = async (v: Verdict) => {
     if (gone) return
@@ -54,8 +61,8 @@ const SwipeCard = forwardRef<SwipeCardHandle, Props>(function SwipeCard({ profil
       className="absolute inset-0 touch-none select-none"
       style={{ x, rotate, zIndex: isTop ? 2 : 1 }}
       initial={false}
-      animate={isTop ? { scale: 1, opacity: 1, translateY: 0 } : { scale: 0.96, opacity: 0.5, translateY: 8 }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      animate={isTop ? { scale: 1, opacity: 1, translateY: 0 } : { scale: 0.96, opacity: 0, translateY: 8 }}
+      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       drag={isTop && !gone ? 'x' : false}
       dragListener={false}
       dragControls={controls}
@@ -72,70 +79,79 @@ const SwipeCard = forwardRef<SwipeCardHandle, Props>(function SwipeCard({ profil
         else if (info.offset.x > THRESHOLD || info.velocity.x > FLICK_VELOCITY) void fling('pass')
       }}
     >
-      <article className={`relative flex h-full flex-col gap-4 rounded-panel border border-line bg-surface p-3 ${isTop ? 'cursor-grab active:cursor-grabbing' : ''}`}>
-        <div className="relative min-h-0 flex-1 overflow-hidden rounded-[8px]">
+      <article className={`glass relative flex h-full flex-col gap-2.5 rounded-[34px] p-3.5 ${isTop ? 'cursor-grab active:cursor-grabbing' : ''}`}>
+        <div className="relative min-h-[140px] w-full flex-1 overflow-hidden rounded-[20px] bg-black/40 [max-height:calc(min(100vw,420px)-60px)]">
           <Artwork style={profile.art.style} a={profile.art.a} b={profile.art.b} ground={profile.art.ground} seed={profile.drop * 31 + trackIdx * 7} label={profile.name} className="absolute inset-0 h-full w-full" />
           <Spectrum trackKey={key} color={profile.art.a} className="absolute inset-x-0 bottom-0 h-1/2 w-full" />
-          <div className="absolute right-2 top-2 flex h-8 items-baseline gap-1 rounded-tag bg-canvas/85 px-2 pt-[7px]" aria-label={`${rate}% match`}>
-            <span className="num font-mono text-[15px] leading-4 text-pink">{rate}%</span>
-            <span className="text-[12px] leading-4 text-soft">match</span>
+          <div className="glass glass-pill absolute right-2.5 top-2.5 flex h-7 items-center gap-1 rounded-full px-2.5" aria-label={`${rate}% match`}>
+            <span className="num relative z-[2] font-mono text-[13px] font-bold leading-none text-white">{rate}%</span>
+            <span className="relative z-[2] text-[12px] leading-none text-white/75">match</span>
           </div>
 
-          <motion.div className="absolute right-4 top-16" style={{ opacity: lockOpacity }}>
+          <motion.div className="absolute right-4 top-14" style={{ opacity: lockOpacity }}>
             <Stamp text="Lock" tone="lock" rotate={-12} />
           </motion.div>
-          <motion.div className="absolute left-4 top-16" style={{ opacity: passOpacity }}>
+          <motion.div className="absolute left-4 top-14" style={{ opacity: passOpacity }}>
             <Stamp text="Pass" tone="pass" rotate={12} />
           </motion.div>
         </div>
 
-        <div className="flex flex-col gap-1 px-1">
-          <h2 className="truncate text-[22px] font-semibold leading-7">{profile.name}</h2>
-          <span className="truncate text-[13px] leading-5 text-soft">
-            {ROLE_NAME[profile.role]} · {profile.city}, {profile.country}
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          {profile.tracks.length > 1 && (
-            <div data-nodrag role="group" aria-label="Tracks" className="flex gap-1 rounded-ctrl bg-canvas p-1">
-              {profile.tracks.map((t, i) => {
-                const active = i === trackIdx
-                const side = SIDES[i] ?? String(i + 1)
-                return (
-                  <button
-                    key={t.title}
-                    onClick={() => onTrack(i)}
-                    aria-label={`Side ${side}: ${t.title}`}
-                    aria-pressed={active}
-                    className={`press flex h-8 min-w-0 flex-1 items-center gap-2 rounded-tag px-2 text-left text-[13px] ${
-                      active ? 'bg-raised text-ink shadow-top' : 'text-muted hover:text-soft'
-                    }`}
-                  >
-                    <SideMark side={side} active={active} />
-                    <span className="truncate">{t.title}</span>
-                  </button>
-                )
-              })}
-            </div>
-          )}
-
-          <AudioWaveform trackKey={key} recipe={track.recipe} />
-        </div>
-
-        <div className="flex flex-col gap-3 border-t border-line px-1 pt-3">
-          <div className="grid grid-cols-[72px_1fr] gap-4">
-            <Fact label="BPM" value={track.recipe.bpm} />
-            <Fact label="Genre" value={profile.genre} mono={false} />
-          </div>
+        <div className="flex items-end justify-between gap-3 px-1.5">
           <div className="flex min-w-0 flex-col">
-            <p className="truncate text-[13px] leading-5 text-soft">{vocal && profile.voice ? profile.voice : profile.reference}</p>
-            {vocal && <p className="truncate text-[13px] leading-5 text-muted">Sounds like {profile.reference.replace(/^REF:\s*/i, '')}</p>}
+            <h2 className="truncate text-[21px] font-semibold leading-[26px] text-white">{profile.name}</h2>
+            <span className="num truncate text-[13px] leading-[18px] text-white/60">
+              {ROLE_NAME[profile.role]} · {profile.city}, {profile.country}
+            </span>
           </div>
+          <AudioLines size={18} strokeWidth={1.5} aria-label={live ? 'Playing' : 'Paused'} className={`mb-0.5 shrink-0 transition-colors duration-200 ease-out ${live ? 'text-white' : 'text-white/30'}`} />
+        </div>
+
+        {profile.tracks.length > 1 && (
+          <div data-nodrag role="group" aria-label="Tracks" className="flex gap-1 rounded-full bg-black/25 p-1 shadow-[inset_0_1px_2px_rgba(0,0,0,0.35),inset_0_-1px_0_rgba(255,255,255,0.05)]">
+            {profile.tracks.map((t, i) => {
+              const active = i === trackIdx
+              const s = SIDES[i] ?? String(i + 1)
+              return (
+                <button
+                  key={t.title}
+                  onClick={() => onTrack(i)}
+                  aria-label={`Side ${s}: ${t.title}`}
+                  aria-pressed={active}
+                  className={`press flex h-8 min-w-0 flex-1 items-center gap-2 rounded-full pl-1.5 pr-3 text-left text-[12px] font-medium tracking-[0.02em] ${
+                    active ? 'glass-lens text-white' : 'text-white/45 hover:text-white/70'
+                  }`}
+                >
+                  <SideMark side={s} active={active} />
+                  <span className="truncate">{t.title}</span>
+                </button>
+              )
+            })}
+          </div>
+        )}
+
+        <AudioWaveform trackKey={key} recipe={track.recipe} height={30} />
+
+        <div className="flex h-8 items-center rounded-[12px] bg-white/[0.035] px-3 text-[13px]">
+          <span className="text-white/50">BPM</span>
+          <span className="num ml-2 font-mono font-bold text-white">{track.recipe.bpm}</span>
+          <span aria-hidden className="mx-3 h-4 w-px bg-white/10" />
+          <span className="text-white/50">Genre</span>
+          <span className="ml-2 truncate font-semibold text-white">{profile.genre}</span>
+        </div>
+
+        <div className="flex min-w-0 flex-col px-1.5 text-[13px] leading-[18px]">
+          <p className="truncate text-white/80">{vocal && profile.voice ? profile.voice : profile.reference}</p>
+          {vocal && <p className="truncate text-white/50">Sounds like {profile.reference.replace(/^REF:\s*/i, '')}</p>}
+        </div>
+
+        <div className="flex justify-center border-t border-white/[0.06] pt-2.5">
+          <TagBarcode tag={`${profile.id}|${profile.code}|${track.recipe.bpm}|${side}|${t_title(track.title)}`} label={tag} />
         </div>
       </article>
     </motion.div>
   )
 })
+
+const t_title = (t: string) => t.toLowerCase()
 
 export default SwipeCard

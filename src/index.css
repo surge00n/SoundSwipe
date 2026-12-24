@@ -5,20 +5,28 @@
 /* Values read from canvas code through theme.ts. Keep in sync with tailwind.config.js. */
 :root {
   color-scheme: dark;
-  --bg-canvas: #141415;
+  --bg-canvas: #07070a;
   --bg-surface: #19191b;
   --border-subtle: rgba(237, 237, 237, 0.08);
-  --accent-pink: #ff2e93;
+  --accent-pink: #ff227a;
   --text-primary: #ededed;
   --text-muted: #85858b;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Liquid Glass: one optical material shared by the card, the dock and the small capsules. */
+  --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.045) 34%, rgba(22, 22, 30, 0.42) 100%);
+  --glass-blur: blur(28px) saturate(185%);
+  --glass-edge: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0.06) 62%, rgba(255, 255, 255, 0.14) 100%);
+  --glass-meniscus: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --glass-solid: rgba(24, 24, 32, 0.94);
 }
 
 html,
 body,
 #root {
   height: 100%;
-  background: #0f0f10;
+  background: #07070a;
   color: #ededed;
   font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-optical-sizing: auto;
@@ -116,6 +124,71 @@ body,
     background-size: 8px 4px;
     background-repeat: repeat-x;
     background-position: center;
+  }
+}
+
+/* Liquid Glass material. The specular rim is a 1px masked gradient, brighter top left and bottom right. */
+.glass {
+  isolation: isolate;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-meniscus), var(--glass-shadow);
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-edge);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 1;
+}
+/* Small capsules over artwork: same recipe, a touch darker so text stays legible on bright covers. */
+.glass-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(10, 10, 16, 0.55) 100%);
+  box-shadow: var(--glass-meniscus), 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+/* Lens: the lit inner capsule for the active tab or side. */
+.glass-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Ambient light behind the glass, tinted by the current cover. */
+.ambient {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(96px);
+  transition: background-color 600ms var(--ease-out);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ambient {
+    display: none;
   }
 }
 

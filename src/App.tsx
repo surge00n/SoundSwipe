@@ -13,6 +13,7 @@ import PeerProfile from './components/PeerProfile'
 import ProfileView from './components/ProfileView'
 import RegionPicker from './components/RegionPicker'
 import Settings from './components/Settings'
+import { Logo } from './components/ui'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -47,9 +48,7 @@ export default function App() {
       <div className="relative mx-auto flex h-[100dvh] max-w-[420px] flex-col overflow-hidden border-x border-line bg-canvas">
         {!fullScreen && (
           <header className="relative z-30 flex h-14 shrink-0 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)]">
-            <span className="text-[18px] font-semibold leading-none">
-              Sound<span className="text-pink">Swipe</span>
-            </span>
+            <Logo />
             {view === 'deck' && <RegionPicker />}
           </header>
         )}
@@ -76,12 +75,15 @@ export default function App() {
         </main>
 
         {!fullScreen && (
-          <nav className="relative z-30 grid h-16 shrink-0 grid-cols-4 items-stretch border-t border-line bg-deep px-2 pb-[env(safe-area-inset-bottom)]">
-            <NavItem label="Cave" icon={<Disc3 size={20} strokeWidth={1.5} />} active={view === 'deck'} onClick={() => go('deck')} />
-            <NavItem label="Locks" icon={<Lock size={20} strokeWidth={1.5} />} active={view === 'locks'} onClick={() => go('locks')} badge={unread} />
-            <NavItem label="Drop" icon={<Plus size={20} strokeWidth={1.5} />} active={false} onClick={() => setDropOpen(true)} ariaLabel="Upload a drop" />
-            <NavItem label="My tag" icon={<ScanFace size={20} strokeWidth={1.5} />} active={view === 'profile'} onClick={() => go('profile')} />
-          </nav>
+          <div className="relative z-30 shrink-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2">
+            <div aria-hidden className="ambient bottom-0 left-[20%] h-12 w-[60%] bg-white opacity-[0.05]" />
+            <nav className="glass relative grid h-16 grid-cols-4 items-center gap-1 rounded-full px-1.5">
+              <NavItem label="Cave" icon={<Disc3 size={20} strokeWidth={1.5} />} active={view === 'deck'} onClick={() => go('deck')} />
+              <NavItem label="Locks" icon={<Lock size={20} strokeWidth={1.5} />} active={view === 'locks'} onClick={() => go('locks')} badge={unread} />
+              <NavItem label="Drop" icon={<Plus size={20} strokeWidth={1.5} />} active={false} onClick={() => setDropOpen(true)} ariaLabel="Upload a drop" />
+              <NavItem label="My tag" icon={<ScanFace size={20} strokeWidth={1.5} />} active={view === 'profile'} onClick={() => go('profile')} />
+            </nav>
+          </div>
         )}
         <DropSheet />
       </div>
@@ -95,16 +97,17 @@ function NavItem({ label, icon, active, onClick, badge = 0, ariaLabel }: { label
       onClick={onClick}
       aria-label={ariaLabel}
       aria-current={active ? 'page' : undefined}
-      className={`relative flex flex-col items-center justify-center gap-1 transition-colors duration-150 ease-out ${active ? 'text-ink' : 'text-muted hover:text-soft'}`}
+      className={`relative z-[2] flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-full transition-colors duration-150 ease-out ${
+        active ? 'glass-lens text-white' : 'text-white/50 hover:text-white/80'
+      }`}
     >
       <span className="relative">
         {icon}
         {badge > 0 && (
-          <span className="num absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-pink px-1 text-[11px] font-medium leading-none text-canvas">{badge}</span>
+          <span className="num absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-pink px-1 text-[11px] font-medium leading-none text-white">{badge}</span>
         )}
       </span>
-      <span className="text-[12px] leading-4">{label}</span>
-      {active && <span aria-hidden className="absolute top-0 h-0.5 w-8 rounded-b-full bg-ink" />}
+      <span className="text-[11px] font-medium leading-4">{label}</span>
     </button>
   )
 }

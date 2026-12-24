@@ -33,11 +33,11 @@ export default function RegionPicker() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Feed region: ${current?.name}`}
-        className="press inline-flex h-8 items-center gap-2 rounded-ctrl px-2 text-[13px] text-soft hover:bg-raised hover:text-ink"
+        className="glass glass-pill press relative inline-flex h-8 items-center gap-1.5 rounded-full pl-2.5 pr-2 text-[13px] text-white/80 hover:text-white"
       >
-        <Globe size={16} strokeWidth={1.5} />
-        {current?.name}
-        <ChevronDown size={16} strokeWidth={1.5} className={`text-muted transition-transform duration-200 ease-out ${open ? 'rotate-180' : ''}`} />
+        <Globe size={15} strokeWidth={1.5} className="relative z-[2]" />
+        <span className="relative z-[2]">{current?.name}</span>
+        <ChevronDown size={15} strokeWidth={1.5} className={`relative z-[2] text-white/50 transition-transform duration-200 ease-out ${open ? 'rotate-180' : ''}`} />
       </button>
       <AnimatePresence>
         {open && (
@@ -48,12 +48,12 @@ export default function RegionPicker() {
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
             exit={{ opacity: 0, transform: 'translateY(-4px)' }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 top-[calc(100%+4px)] z-40 flex w-56 flex-col gap-0.5 rounded-card border border-line bg-surface p-1 shadow-float"
+            className="glass absolute right-0 top-[calc(100%+6px)] z-40 flex w-56 flex-col gap-0.5 rounded-[20px] p-1.5"
           >
             {REGIONS.map((r, i) => {
               const active = r.code === region
               return (
-                <li key={r.code} className={i === 0 ? 'mb-1 border-b border-line pb-1' : ''}>
+                <li key={r.code} className={i === 0 ? 'mb-1 border-b border-white/[0.08] pb-1' : ''}>
                   <button
                     role="option"
                     aria-selected={active}
@@ -61,8 +61,8 @@ export default function RegionPicker() {
                       setRegion(r.code)
                       setOpen(false)
                     }}
-                    className={`flex h-9 w-full items-center gap-2 rounded-ctrl px-2 text-left text-[14px] transition-colors duration-150 ease-out ${
-                      active ? 'bg-raised text-ink' : 'text-soft hover:bg-raised hover:text-ink'
+                    className={`relative z-[2] flex h-9 w-full items-center gap-2 rounded-[14px] px-2 text-left text-[14px] transition-colors duration-150 ease-out ${
+                      active ? 'glass-lens text-white' : 'text-white/70 hover:bg-white/[0.06] hover:text-white'
                     }`}
                   >
                     <span className="w-8 shrink-0 font-mono text-[12px] text-muted">{r.code === 'INTL' ? <Globe size={16} strokeWidth={1.5} /> : r.code}</span>

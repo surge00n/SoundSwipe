@@ -9,7 +9,7 @@ import { registerUpload } from '../audio/uploads'
 import type { Role } from '../types'
 import Artwork, { SLEEVES } from './Artwork'
 import { GenrePicker } from './DropSheet'
-import { SideMark } from './ui'
+import { Logo, SideMark } from './ui'
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -53,9 +53,7 @@ function PickSide() {
   const setRole = useStore(s => s.setRole)
   return (
     <motion.div className="flex flex-1 flex-col px-4 pb-8 pt-6" exit={{ opacity: 0, transform: 'translateX(-12px)' }} transition={{ duration: 0.2, ease: EASE_OUT }}>
-      <span className="text-[18px] font-semibold leading-6">
-        Sound<span className="text-pink">Swipe</span>
-      </span>
+      <Logo />
 
       <div className="flex flex-1 flex-col justify-center gap-4 py-12">
         <motion.h1 {...rise(0)} className="text-[40px] font-semibold leading-[44px] tracking-[-0.02em]">

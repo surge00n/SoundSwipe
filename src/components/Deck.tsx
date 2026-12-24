@@ -46,7 +46,13 @@ export default function Deck() {
   const isPlaying = playing && playingKey === topKey
 
   return (
-    <div className="flex h-full flex-col gap-4 px-3 pb-4 pt-1">
+    <div className="relative flex h-full flex-col gap-3 px-4 pb-2 pt-1">
+      {top && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="ambient left-[10%] top-[12%] h-[52%] w-[80%] opacity-[0.16]" style={{ backgroundColor: top.art.a }} />
+          <div className="ambient bottom-[-6%] left-[25%] h-[18%] w-[50%] opacity-[0.1]" style={{ backgroundColor: top.art.b }} />
+        </div>
+      )}
       <div className="relative min-h-0 flex-1">
         {top ? (
           feed
@@ -72,14 +78,14 @@ export default function Deck() {
         )}
       </div>
 
-      <div className="flex items-start justify-center gap-10">
-        <CtrlButton label="Pass" onClick={() => act('pass')} disabled={!top} className="h-14 w-14 border border-line bg-raised text-soft shadow-top hover:bg-hover hover:text-ink">
-          <X size={24} strokeWidth={1.5} />
+      <div className="relative flex items-start justify-center gap-10">
+        <CtrlButton label="Pass" onClick={() => act('pass')} disabled={!top} className="glass relative h-14 w-14 text-white/80 hover:text-white">
+          <X size={24} strokeWidth={1.5} className="relative z-[2]" />
         </CtrlButton>
-        <CtrlButton label={isPlaying ? 'Pause' : 'Play'} onClick={togglePlay} disabled={!top} className="relative h-16 w-16 bg-ink text-canvas" ring={<ProgressRing trackKey={topKey} />}>
+        <CtrlButton label={isPlaying ? 'Pause' : 'Play'} onClick={togglePlay} disabled={!top} className="relative h-16 w-16 bg-white text-canvas shadow-[inset_0_-2px_0_rgba(0,0,0,0.12),0_10px_28px_rgba(255,255,255,0.12)]" ring={<ProgressRing trackKey={topKey} />}>
           {isPlaying ? <Pause size={24} fill="currentColor" strokeWidth={0} /> : <Play size={24} fill="currentColor" strokeWidth={0} className="translate-x-0.5" />}
         </CtrlButton>
-        <CtrlButton label="Lock" onClick={() => act('lock')} disabled={!top} className="h-14 w-14 bg-pink text-canvas hover:bg-pink-hover">
+        <CtrlButton label="Lock" onClick={() => act('lock')} disabled={!top} className="h-14 w-14 bg-pink text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(0,0,0,0.15),0_10px_28px_rgba(255,34,122,0.38)] hover:bg-pink-hover">
           <Check size={24} strokeWidth={2} />
         </CtrlButton>
       </div>
@@ -103,14 +109,14 @@ function CtrlButton({
   ring?: React.ReactNode
 }) {
   return (
-    <div className="flex w-16 flex-col items-center gap-2">
-      <div className="relative flex h-16 items-center">
+    <div className="flex w-16 flex-col items-center gap-1">
+      <div className="relative flex h-[68px] items-center">
         {ring}
         <button aria-label={label} onClick={onClick} disabled={disabled} className={`press flex items-center justify-center rounded-full ${className}`}>
           {children}
         </button>
       </div>
-      <span className="text-[12px] leading-4 text-muted">{label}</span>
+      <span className="text-[12px] leading-4 text-white/55">{label}</span>
     </div>
   )
 }
@@ -130,8 +136,8 @@ function ProgressRing({ trackKey }: { trackKey: string | null }) {
   }, [trackKey])
   return (
     <svg aria-hidden className="pointer-events-none absolute -inset-1 -rotate-90" viewBox="0 0 72 72">
-      <circle cx="36" cy="36" r="35" fill="none" stroke="rgba(237,237,237,0.08)" strokeWidth="1.5" />
-      <circle ref={arc} cx="36" cy="36" r="35" fill="none" stroke="rgba(237,237,237,0.6)" strokeWidth="1.5" strokeLinecap="round" pathLength={100} strokeDasharray="0 100" />
+      <circle cx="36" cy="36" r="35" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" />
+      <circle ref={arc} cx="36" cy="36" r="35" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5" strokeLinecap="round" pathLength={100} strokeDasharray="0 100" />
     </svg>
   )
 }

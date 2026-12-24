@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { engine, formatTime } from '../audio/engine'
-import { token } from '../theme'
 import type { Recipe } from '../types'
 
 interface Props {
@@ -43,7 +42,7 @@ export default function AudioWaveform({ trackKey, recipe, height = 40 }: Props) 
         const bh = Math.max(3, e * (area - 4))
         const x = i * bw + (bw - barW) / 2
         const played = i / bars < prog
-        ctx.fillStyle = played ? 'rgba(237, 237, 237, 0.9)' : 'rgba(237, 237, 237, 0.16)'
+        ctx.fillStyle = played ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.18)'
         const y = top + (area - bh) / 2
         if (typeof ctx.roundRect === 'function') {
           ctx.beginPath()
@@ -53,8 +52,12 @@ export default function AudioWaveform({ trackKey, recipe, height = 40 }: Props) 
       }
       if (current) {
         const px = Math.round(prog * w)
-        ctx.fillStyle = token('--text-primary')
+        ctx.save()
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.8)'
+        ctx.shadowBlur = 6
+        ctx.fillStyle = '#ffffff'
         ctx.fillRect(px - 1, 0, 2, h)
+        ctx.restore()
       }
       if (timeRef.current) timeRef.current.textContent = `${formatTime(prog * total)} / ${formatTime(total)}`
       raf = requestAnimationFrame(draw)
@@ -71,7 +74,7 @@ export default function AudioWaveform({ trackKey, recipe, height = 40 }: Props) 
   }
 
   return (
-    <div data-nodrag className="flex flex-col gap-2">
+    <div data-nodrag className="flex flex-col gap-1.5">
       <canvas
         ref={canvas}
         className="w-full cursor-pointer touch-none"
@@ -86,7 +89,7 @@ export default function AudioWaveform({ trackKey, recipe, height = 40 }: Props) 
         onPointerUp={() => (dragging.current = false)}
         onPointerCancel={() => (dragging.current = false)}
       />
-      <div className="meta flex justify-between">
+      <div className="meta flex justify-between text-white/55">
         <span ref={timeRef}>0:00 / {formatTime(total)}</span>
         <span>Loop ×8</span>
       </div>

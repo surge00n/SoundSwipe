@@ -78,3 +78,14 @@ export function BackBar({ label, onBack, children }: { label: string; onBack: ()
     </div>
   )
 }
+
+/** Wordmark: square, technical italic with a full stop. */
+export function Logo() {
+  return (
+    <span className="font-logo text-[22px] font-bold italic leading-none tracking-[-0.01em]" aria-label="SoundSwipe">
+      <span className="text-white">Sound</span>
+      <span className="text-pink">Swipe</span>
+      <span className="-ml-[1px] text-pink">.</span>
+    </span>
+  )
+}
