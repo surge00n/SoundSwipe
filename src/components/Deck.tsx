@@ -45,6 +45,23 @@ export default function Deck() {
 
   const isPlaying = playing && playingKey === topKey
 
+  // Keyboard follows the same rule as the buttons and the swipe: left locks, right passes.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const st = useStore.getState()
+      if (st.lockModal || st.dropOpen) return
+      const target = e.target as HTMLElement
+      if (target.closest('input, textarea, select')) return
+      if (e.key === 'ArrowLeft') void act('lock')
+      else if (e.key === 'ArrowRight') void act('pass')
+      else if (e.code === 'Space' && !target.closest('button')) togglePlay()
+      else return
+      e.preventDefault()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [act, togglePlay])
+
   return (
     <div className="relative flex h-full flex-col gap-3 px-4 pb-2 pt-1">
       {top && (
@@ -79,14 +96,15 @@ export default function Deck() {
       </div>
 
       <div className="relative flex items-start justify-center gap-10">
-        <CtrlButton label="Pass" onClick={() => act('pass')} disabled={!top} className="glass relative h-14 w-14 text-white/80 hover:text-white">
-          <X size={24} strokeWidth={1.5} className="relative z-[2]" />
+        {/* The good side is on the left: Lock left, Pass right, matching the swipe. */}
+        <CtrlButton label="Lock" onClick={() => act('lock')} disabled={!top} className="h-14 w-14 bg-pink text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(0,0,0,0.15),0_10px_28px_rgba(255,34,122,0.38)] hover:bg-pink-hover">
+          <Check size={24} strokeWidth={2} />
         </CtrlButton>
         <CtrlButton label={isPlaying ? 'Pause' : 'Play'} onClick={togglePlay} disabled={!top} className="relative h-16 w-16 bg-white text-canvas shadow-[inset_0_-2px_0_rgba(0,0,0,0.12),0_10px_28px_rgba(255,255,255,0.12)]" ring={<ProgressRing trackKey={topKey} />}>
           {isPlaying ? <Pause size={24} fill="currentColor" strokeWidth={0} /> : <Play size={24} fill="currentColor" strokeWidth={0} className="translate-x-0.5" />}
         </CtrlButton>
-        <CtrlButton label="Lock" onClick={() => act('lock')} disabled={!top} className="h-14 w-14 bg-pink text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(0,0,0,0.15),0_10px_28px_rgba(255,34,122,0.38)] hover:bg-pink-hover">
-          <Check size={24} strokeWidth={2} />
+        <CtrlButton label="Pass" onClick={() => act('pass')} disabled={!top} className="glass relative h-14 w-14 text-white/80 hover:text-white">
+          <X size={24} strokeWidth={1.5} className="relative z-[2]" />
         </CtrlButton>
       </div>
     </div>
