@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { PROFILES, byId, matchRate, type RegionCode } from '../data/mockTracks'
-import type { Decision, Drop, Match, Message, MyProfile, Role, Split, Verdict } from '../types'
+import { clearClipFiles, deleteClipFile, saveClipFile } from '../lib/clipFiles'
+import type { Clip, Decision, Drop, Match, Message, MyProfile, Role, Split, Verdict } from '../types'
 
 export type View = 'deck' | 'locks' | 'chat' | 'peer' | 'profile' | 'settings'
 
@@ -18,6 +19,9 @@ interface State {
   messages: Record<string, Message[]>
   splits: Record<string, Split>
   drops: Drop[]
+  clips: Clip[]
+  /** Open clip viewer: whose clips ('me' or a profile id) and which one first. */
+  clipView: { owner: string; index: number } | null
   view: View
   chatId: string | null
   lockModal: string | null
@@ -40,6 +44,11 @@ interface State {
   acceptSplit: (id: string) => void
   setDropOpen: (open: boolean) => void
   publishDrop: (d: Omit<Drop, 'id' | 'createdAt'>) => void
+  /** Rejects when the video can't be stored on this device. */
+  addClip: (c: Omit<Clip, 'id' | 'createdAt'>, file: Blob) => Promise<void>
+  removeClip: (id: string) => Promise<void>
+  openClips: (owner: string, index: number) => void
+  closeClips: () => void
   clearPasses: () => void
   wipe: () => void
 }
@@ -98,6 +107,8 @@ export const useStore = create<State>()(
         messages: {},
         splits: {},
         drops: [],
+        clips: [],
+        clipView: null,
         view: 'deck',
         chatId: null,
         lockModal: null,
@@ -198,11 +209,34 @@ export const useStore = create<State>()(
 
         publishDrop: d => set(s => ({ drops: [{ ...d, id: uid(), createdAt: Date.now() }, ...s.drops], dropOpen: false })),
 
+        addClip: async (c, file) => {
+          const id = uid()
+          await saveClipFile(id, file)
+          try {
+            set(s => ({ clips: [{ ...c, id, createdAt: Date.now() }, ...s.clips] }))
+          } catch (e) {
+            // localStorage is full: undo both halves so no clip is left half saved.
+            await deleteClipFile(id).catch(() => undefined)
+            set(s => ({ clips: s.clips.filter(x => x.id !== id) }))
+            throw e
+          }
+        },
+
+        removeClip: async id => {
+          set(s => ({ clips: s.clips.filter(c => c.id !== id) }))
+          await deleteClipFile(id).catch(() => undefined)
+        },
+
+        openClips: (owner, index) => set({ clipView: { owner, index } }),
+
+        closeClips: () => set({ clipView: null }),
+
         clearPasses: () => set(s => ({ decisions: s.decisions.filter(d => d.verdict !== 'pass') })),
 
         wipe: () => {
           timers.forEach(t => clearTimeout(t))
           timers.clear()
+          void clearClipFiles().catch(() => undefined)
           set({
             role: null,
             me: null,
@@ -212,6 +246,8 @@ export const useStore = create<State>()(
             messages: {},
             splits: {},
             drops: [],
+            clips: [],
+            clipView: null,
             view: 'deck',
             chatId: null,
             lockModal: null,
@@ -232,6 +268,7 @@ export const useStore = create<State>()(
         messages: s.messages,
         splits: s.splits,
         drops: s.drops,
+        clips: s.clips,
       }),
     },
   ),

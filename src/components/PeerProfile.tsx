@@ -2,6 +2,7 @@ import { byId } from '../data/mockTracks'
 import { normalizeLink, OTHER_SOCIALS_MAX } from '../lib/links'
 import { useStore } from '../store/useStore'
 import Artwork from './Artwork'
+import { PeerClips } from './Clips'
 import { ExternalProfileLink } from './ProfileLinks'
 import { BackBar, ROLE_NAME } from './ui'
 
@@ -46,6 +47,8 @@ export default function PeerProfile() {
           </div>
           {p.bio && <p className="max-w-[320px] text-[15px] leading-[22px] text-soft">{p.bio}</p>}
         </div>
+
+        <PeerClips profile={p} />
 
         {(spotify || soundcloud) && (
           <div className="flex w-full flex-col gap-2">

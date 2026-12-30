@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { Disc3, Lock, Plus, ScanFace } from 'lucide-react'
 import { engine } from './audio/engine'
 import { useStore } from './store/useStore'
+import ClipViewer from './components/ClipViewer'
 import ChatRoom from './components/ChatRoom'
 import Deck from './components/Deck'
 import DropSheet from './components/DropSheet'
@@ -86,6 +87,7 @@ export default function App() {
           </div>
         )}
         <DropSheet />
+        <ClipViewer />
       </div>
     </MotionConfig>
   )

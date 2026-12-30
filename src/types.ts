@@ -76,6 +76,15 @@ export interface Drop {
   createdAt: number
 }
 
+/** A short vertical video on My tag. The file itself is stored apart, see lib/clipFiles.ts. */
+export interface Clip {
+  id: string
+  caption: string
+  seconds: number
+  poster: string | null
+  createdAt: number
+}
+
 export interface Decision {
   id: string
   verdict: Verdict

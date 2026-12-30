@@ -14,7 +14,7 @@ export default function Settings() {
   }
 
   const wipeSave = () => {
-    if (!window.confirm('Delete your data? Your matches, chats, splits and drops are removed. This cannot be undone.')) return
+    if (!window.confirm('Delete your data? Your matches, chats, splits, drops and clips are removed. This cannot be undone.')) return
     engine.stop()
     wipe()
   }

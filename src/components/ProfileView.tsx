@@ -5,6 +5,7 @@ import { useEngine } from '../audio/useEngine'
 import { useStore } from '../store/useStore'
 import type { Drop } from '../types'
 import Artwork, { ART_STYLES, SLEEVES } from './Artwork'
+import { MyClips } from './Clips'
 import MyArt from './MyArt'
 import { MyLinksEditor } from './ProfileLinks'
 import { CoverPlay, Fact, ROLE_NAME, SideMark } from './ui'
@@ -59,6 +60,8 @@ export default function ProfileView() {
         </div>
         {me.ig && <span className="truncate text-[13px] text-soft">Instagram {me.ig}</span>}
       </section>
+
+      <MyClips />
 
       <MyLinksEditor />
 
