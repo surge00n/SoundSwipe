@@ -27,14 +27,14 @@ export default function ProfileView() {
     <div className="flex h-full flex-col gap-8 overflow-y-auto px-4 pb-8 pt-4">
       <div className="flex items-center justify-between">
         <h1 className="text-[28px] font-semibold leading-8">My tag</h1>
-        <button onClick={() => go('settings')} className="btn-ghost h-9 px-3 text-[13px]">
+        <button onClick={() => go('settings')} className="btn-ghost h-9 rounded-full px-3.5 text-[13px]">
           <Gear size={16} strokeWidth={1.5} /> Settings
         </button>
       </div>
 
-      <section className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4">
+      <section className="glass relative flex flex-col gap-4 rounded-panel p-4">
         <div className="flex gap-4">
-          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-[8px]">
+          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-[18px]">
             <MyArt className="h-full w-full" />
           </div>
           <div className="flex min-w-0 flex-col gap-1">
@@ -51,7 +51,7 @@ export default function ProfileView() {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-4 border-t border-line pt-4">
+        <div className="grid grid-cols-4 rounded-[18px] bg-black/20 px-3 py-3 shadow-[inset_0_1px_2px_rgba(0,0,0,0.3),inset_0_-1px_0_rgba(255,255,255,0.04)]">
           <Fact label="Drops" value={drops.length} />
           <Fact label="Locked" value={locks} />
           <Fact label="Passed" value={passes} />
@@ -65,14 +65,14 @@ export default function ProfileView() {
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] font-semibold leading-6">Your drops</h2>
-          <button onClick={() => setDropOpen(true)} className="press flex h-8 items-center gap-1 rounded-ctrl px-2 text-[13px] text-soft hover:bg-raised hover:text-ink">
+          <button onClick={() => setDropOpen(true)} className="press flex h-8 items-center gap-1 rounded-full px-3 text-[13px] text-white/70 hover:bg-white/[0.08] hover:text-white">
             <Plus size={16} strokeWidth={1.5} /> New drop
           </button>
         </div>
 
         {drops.length === 0 && (
-          <button onClick={() => setDropOpen(true)} className="flex items-center gap-3 rounded-card border border-dashed border-line p-4 text-left transition-colors duration-150 ease-out hover:bg-surface">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-ctrl bg-raised text-soft">
+          <button onClick={() => setDropOpen(true)} className="glass relative flex items-center gap-3 rounded-card p-4 text-left transition-colors duration-150 ease-out hover:bg-white/[0.04]">
+            <span className="glass-lens flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white/80">
               <Plus size={18} strokeWidth={1.5} />
             </span>
             <span className="flex flex-col">
@@ -90,7 +90,7 @@ export default function ProfileView() {
           </div>
         )}
 
-        <div className="flex items-center gap-3 rounded-card border border-line bg-surface p-3">
+        <div className="glass relative flex items-center gap-3 rounded-full p-2 pr-4">
           <CoverPlay playing={key === 'me:sketch' && playing} onClick={() => engine.toggle('me:sketch', me.sketch)} label="your sketch" size={36} />
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-[15px] font-medium leading-5">Sketch · {me.tags[0]}</span>
@@ -108,8 +108,8 @@ function DropTile({ drop, active }: { drop: Drop; active: boolean }) {
   const k = `drop:${drop.id}`
   const toggle = () => (active ? engine.pause() : url && engine.playFile(k, url))
   return (
-    <div className="flex flex-col gap-2 rounded-card border border-line bg-surface p-2">
-      <div className="relative aspect-square overflow-hidden rounded-[8px]">
+    <div className="glass relative flex flex-col gap-2 rounded-card p-2">
+      <div className="relative aspect-square overflow-hidden rounded-[16px]">
         {drop.cover ? (
           <img src={drop.cover} alt={`Cover of ${drop.title}`} className="h-full w-full object-cover" />
         ) : (

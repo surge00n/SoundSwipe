@@ -13,7 +13,7 @@ export function ExternalProfileLink({ service, url }: { service: LinkService; ur
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="btn-ghost h-14 w-full justify-between px-3 text-left"
+      className="btn-ghost h-14 w-full justify-between rounded-[20px] px-4 text-left"
     >
       <span className="flex min-w-0 flex-col">
         <span className="text-[12px] leading-4 text-muted">{NAMES[service]}</span>
@@ -29,7 +29,7 @@ export function MyLinksEditor() {
   const me = useStore(s => s.me)
   if (!me) return null
   return (
-    <section className="flex flex-col gap-3">
+    <section className="glass relative flex flex-col gap-3 rounded-panel p-4">
       <div className="flex flex-col gap-1">
         <h2 className="text-[18px] font-semibold leading-6">Music and socials</h2>
         <p className="text-[13px] leading-5 text-soft">Optional. Only the ones you add are shown.</p>
@@ -118,7 +118,7 @@ function LinkRow({ service, value }: { service: LinkService; value: string }) {
 
   if (!value) {
     return (
-      <button onClick={start} className="flex h-11 w-full items-center gap-2 rounded-ctrl border border-dashed border-line px-3 text-[15px] text-soft transition-colors duration-150 ease-out hover:bg-surface hover:text-ink">
+      <button onClick={start} className="glass-flat relative flex h-12 w-full items-center gap-2 rounded-[20px] px-4 text-[15px] text-white/75 transition-colors duration-150 ease-out hover:text-white">
         <Plus size={16} strokeWidth={1.5} /> Add {NAMES[service]}
       </button>
     )
@@ -131,15 +131,15 @@ function LinkRow({ service, value }: { service: LinkService; value: string }) {
           <ExternalProfileLink service={service} url={valid} />
         </div>
       ) : (
-        <div className="flex h-14 min-w-0 flex-1 flex-col justify-center rounded-ctrl border border-negative/40 px-3">
+        <div className="flex h-14 min-w-0 flex-1 flex-col justify-center rounded-[20px] border border-negative/40 bg-negative/[0.06] px-4">
           <span className="text-[12px] leading-4 text-muted">{NAMES[service]}</span>
           <span className="truncate text-[13px] leading-5 text-negative">Invalid link. Edit or remove it</span>
         </div>
       )}
-      <button onClick={start} aria-label={`Edit ${NAMES[service]}`} className="btn-ghost h-14 w-11 shrink-0 text-soft">
+      <button onClick={start} aria-label={`Edit ${NAMES[service]}`} className="btn-ghost h-14 w-12 shrink-0 rounded-[20px] text-white/70">
         <Pencil size={16} strokeWidth={1.5} />
       </button>
-      <button onClick={remove} aria-label={`Remove ${NAMES[service]}`} className="btn-ghost h-14 w-11 shrink-0 text-soft">
+      <button onClick={remove} aria-label={`Remove ${NAMES[service]}`} className="btn-ghost h-14 w-12 shrink-0 rounded-[20px] text-white/70">
         <Trash2 size={16} strokeWidth={1.5} />
       </button>
     </div>

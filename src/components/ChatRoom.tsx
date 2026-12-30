@@ -99,12 +99,12 @@ export default function ChatRoom() {
 
   return (
     <div className="relative flex h-full flex-col">
-      <div className="flex h-16 shrink-0 items-center gap-2 border-b border-line px-2">
-        <button onClick={() => go('locks')} aria-label="Back to locks" className="press flex h-10 w-10 items-center justify-center rounded-ctrl text-soft hover:bg-raised hover:text-ink">
+      <div className="glass relative z-10 mx-3 mt-2 flex h-14 shrink-0 items-center gap-1 rounded-full pl-1 pr-1.5">
+        <button onClick={() => go('locks')} aria-label="Back to locks" className="press relative z-[2] flex h-11 w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/[0.08] hover:text-white">
           <ArrowLeft size={18} strokeWidth={1.5} />
         </button>
-        <button onClick={openPeer} aria-label={`View ${p.name}'s profile`} className="flex min-w-0 flex-1 items-center gap-3 rounded-ctrl p-1 text-left transition-colors duration-150 ease-out hover:bg-raised">
-          <span className="h-10 w-10 shrink-0 overflow-hidden rounded-tag">
+        <button onClick={openPeer} aria-label={`View ${p.name}'s profile`} className="relative z-[2] flex min-w-0 flex-1 items-center gap-3 rounded-full p-1 pr-3 text-left transition-colors duration-150 ease-out hover:bg-white/[0.06]">
+          <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full">
             <Artwork style={p.art.style} a={p.art.a} b={p.art.b} ground={p.art.ground} seed={p.drop * 31} label={p.name} className="h-full w-full" />
           </span>
           <span className="flex min-w-0 flex-1 flex-col">
@@ -114,7 +114,7 @@ export default function ChatRoom() {
             </span>
           </span>
         </button>
-        <div className="pr-2">
+        <div className="relative z-[2]">
           <CoverPlay playing={playingTheirs} onClick={() => engine.toggle(theirKey, p.tracks[0].recipe)} label="their track" size={36} />
         </div>
       </div>
@@ -124,7 +124,7 @@ export default function ChatRoom() {
           <Bubble key={m.id} m={m} splits={splits} />
         ))}
         {typing === id && (
-          <div className="flex w-fit gap-1 rounded-card rounded-bl-[4px] bg-surface px-3 py-3" aria-label="Typing">
+          <div className="glass-flat relative flex w-fit gap-1 rounded-[20px] rounded-bl-[6px] px-3 py-3" aria-label="Typing">
             {[0, 1, 2].map(i => (
               <motion.span
                 key={i}
@@ -141,7 +141,7 @@ export default function ChatRoom() {
         {panel === 'split' && <SplitComposer matchId={id} onClose={() => setPanel(null)} />}
         {panel === 'link' && (
           <motion.div
-            className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 rounded-t-panel border-t border-line bg-surface px-4 pb-6 pt-4 shadow-float"
+            className="glass glass-sheet absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 rounded-t-panel px-4 pb-6 pt-5"
             initial={{ transform: 'translateY(100%)' }}
             animate={{ transform: 'translateY(0%)' }}
             exit={{ transform: 'translateY(100%)' }}
@@ -162,7 +162,7 @@ export default function ChatRoom() {
         )}
       </AnimatePresence>
 
-      <div className="flex flex-col gap-2 border-t border-line bg-deep px-3 pb-3 pt-2">
+      <div className="glass relative z-10 mx-3 mb-3 flex flex-col gap-2 rounded-[28px] p-2">
         <div className="flex gap-2">
           <ToolChip icon={<FileSignature size={16} strokeWidth={1.5} />} label="Split sheet" onClick={() => setPanel(panel === 'split' ? null : 'split')} active={panel === 'split'} />
           <ToolChip icon={<Link2 size={16} strokeWidth={1.5} />} label="Stems" onClick={() => setPanel(panel === 'link' ? null : 'link')} active={panel === 'link'} />
@@ -171,22 +171,22 @@ export default function ChatRoom() {
         {micError && <span className="text-[13px] text-negative">{micError}</span>}
         <div className="flex items-center gap-2">
           {rec ? (
-            <div className="num flex h-10 flex-1 items-center gap-2 rounded-ctrl border border-line bg-raised px-3 font-mono text-[13px] text-ink">
+            <div className="num flex h-10 flex-1 items-center gap-2 rounded-full border border-white/10 bg-black/25 px-4 font-mono text-[13px] text-white">
               <span className="h-2 w-2 animate-pulse rounded-full bg-negative" />
               Recording {recSec.toFixed(1)}s of 30s
             </div>
           ) : (
-            <input value={text} onChange={e => setText(e.target.value)} onKeyDown={e => e.key === 'Enter' && sendText()} placeholder="Message" aria-label="Message" className="field min-w-0 flex-1" />
+            <input value={text} onChange={e => setText(e.target.value)} onKeyDown={e => e.key === 'Enter' && sendText()} placeholder="Message" aria-label="Message" className="field h-10 min-w-0 flex-1 rounded-full" />
           )}
           <button
             onClick={() => (rec ? rec.stop() : startRec())}
             aria-label={rec ? 'Stop recording' : 'Record a voice note'}
-            className={rec ? 'btn h-10 w-10 shrink-0 bg-ink text-canvas' : 'btn-ghost h-10 w-10 shrink-0'}
+            className={rec ? 'btn h-10 w-10 shrink-0 rounded-full bg-white text-canvas' : 'btn-ghost h-10 w-10 shrink-0 rounded-full'}
           >
             {rec ? <Square size={14} fill="currentColor" strokeWidth={0} /> : <Mic size={18} strokeWidth={1.5} />}
           </button>
           {!rec && (
-            <button onClick={sendText} disabled={!text.trim()} aria-label="Send message" className="btn-primary h-10 w-10 shrink-0">
+            <button onClick={sendText} disabled={!text.trim()} aria-label="Send message" className="btn-primary h-10 w-10 shrink-0 rounded-full">
               <Send size={18} strokeWidth={1.5} />
             </button>
           )}
@@ -201,8 +201,8 @@ function ToolChip({ icon, label, onClick, active = false }: { icon: React.ReactN
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`press flex h-8 items-center gap-2 rounded-ctrl border px-3 text-[13px] ${
-        active ? 'border-ink/20 bg-hover text-ink' : 'border-line bg-surface text-soft hover:bg-raised hover:text-ink'
+      className={`press relative z-[2] flex h-8 items-center gap-2 rounded-full px-3 text-[13px] ${
+        active ? 'glass-lens text-white' : 'bg-white/[0.05] text-white/70 hover:bg-white/[0.09] hover:text-white'
       }`}
     >
       {icon}
@@ -225,7 +225,7 @@ function Bubble({ m, splits }: { m: Message; splits: ReturnType<typeof useStore.
     return (
       <div className="my-2 flex items-center gap-3">
         <div className="h-px flex-1 bg-line" />
-        <span className="text-[12px] leading-4 text-muted">{m.kind === 'text' ? systemText(m.text) : ''}</span>
+        <span className="glass-flat relative rounded-full px-3 py-1 text-[12px] leading-4 text-white/60">{m.kind === 'text' ? systemText(m.text) : ''}</span>
         <div className="h-px flex-1 bg-line" />
       </div>
     )
@@ -236,13 +236,15 @@ function Bubble({ m, splits }: { m: Message; splits: ReturnType<typeof useStore.
     return s ? <SplitTicket split={s} mine={mine} /> : null
   }
   const time = new Date(m.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-  const base = `max-w-[80%] rounded-card px-3 py-2 ${mine ? 'self-end rounded-br-[4px] bg-hover text-ink' : 'self-start rounded-bl-[4px] bg-surface text-ink'}`
+  const base = `relative max-w-[80%] rounded-[20px] px-3.5 py-2 ${
+    mine ? 'self-end rounded-br-[6px] bg-white/[0.15] text-white shadow-top' : 'glass-flat self-start rounded-bl-[6px] text-white'
+  }`
   return (
     <motion.div initial={{ opacity: 0, transform: 'translateY(6px)' }} animate={{ opacity: 1, transform: 'translateY(0px)' }} transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }} className={base}>
       {m.kind === 'text' && <p className="text-[15px] leading-[22px]">{m.text}</p>}
       {m.kind === 'link' && (
         <a href={m.url} target="_blank" rel="noreferrer noopener" className="flex items-center gap-3 py-1">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-tag bg-canvas text-soft">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-black/30 text-white/70">
             <Link2 size={16} strokeWidth={1.5} />
           </span>
           <span className="flex min-w-0 flex-col">

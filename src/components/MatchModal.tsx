@@ -48,14 +48,18 @@ export default function MatchModal() {
           role="dialog"
           aria-modal="true"
           aria-label={`Match with ${p.name}`}
-          className="absolute inset-0 z-50 flex flex-col overflow-y-auto bg-canvas px-4 pb-6 pt-12"
+          className="absolute inset-0 z-50 flex flex-col overflow-y-auto overflow-x-hidden bg-canvas px-4 pb-6 pt-12"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
         >
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="ambient left-[-10%] top-[30%] h-[30%] w-[60%] opacity-[0.2]" style={{ backgroundColor: 'var(--accent-pink)' }} />
+            <div className="ambient right-[-10%] top-[34%] h-[30%] w-[60%] opacity-[0.2]" style={{ backgroundColor: p.art.a }} />
+          </div>
           <motion.div
-            className="flex flex-col gap-2"
+            className="relative flex flex-col gap-2"
             initial={{ opacity: 0, transform: 'translateY(8px)' }}
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
             transition={{ duration: 0.35, ease: EASE }}
@@ -87,7 +91,7 @@ export default function MatchModal() {
             </motion.div>
           </div>
 
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 rounded-card border border-line bg-surface p-4">
+          <dl className="glass relative grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 rounded-card p-4">
             <dt className="label">Match rate</dt>
             <dt className="label">Where you meet</dt>
             <dd className="num font-mono text-[28px] leading-8 text-pink">{matchRate(p, me.tags)}%</dd>
@@ -96,11 +100,11 @@ export default function MatchModal() {
             </dd>
           </dl>
 
-          <div className="mt-auto flex w-full flex-col gap-2 pt-8">
-            <button onClick={() => openChat(p.id)} className="btn-primary h-12 w-full">
+          <div className="relative mt-auto flex w-full flex-col gap-2 pt-8">
+            <button onClick={() => openChat(p.id)} className="btn-primary h-12 w-full rounded-full">
               <MessagesSquare size={18} strokeWidth={1.5} /> Open studio
             </button>
-            <button onClick={dismiss} className="btn-ghost h-12 w-full">
+            <button onClick={dismiss} className="btn-ghost h-12 w-full rounded-full">
               Back to the Cave <span className="keycap">Esc</span>
             </button>
           </div>
@@ -112,8 +116,8 @@ export default function MatchModal() {
 
 function Sleeve({ children, label, sub, playing, onPlay }: { children: React.ReactNode; label: string; sub: string; playing: boolean; onPlay: () => void }) {
   return (
-    <div className="flex flex-col gap-2 rounded-card border border-line bg-surface p-2 shadow-float">
-      <div className="relative aspect-square overflow-hidden rounded-[8px]">
+    <div className="glass relative flex flex-col gap-2 rounded-[26px] p-2">
+      <div className="relative aspect-square overflow-hidden rounded-[18px]">
         {children}
         <div className="absolute bottom-2 right-2">
           <CoverPlay playing={playing} onClick={onPlay} label={label} />

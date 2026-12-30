@@ -21,7 +21,7 @@ export function SplitComposer({ matchId, onClose }: { matchId: string; onClose: 
 
   return (
     <motion.div
-      className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-5 rounded-t-panel border-t border-line bg-surface px-4 pb-6 pt-4 shadow-float"
+      className="glass glass-sheet absolute inset-x-0 bottom-0 z-20 flex flex-col gap-5 rounded-t-panel px-4 pb-6 pt-5"
       initial={{ transform: 'translateY(100%)' }}
       animate={{ transform: 'translateY(0%)' }}
       exit={{ transform: 'translateY(100%)' }}
@@ -29,12 +29,12 @@ export function SplitComposer({ matchId, onClose }: { matchId: string; onClose: 
     >
       <div className="flex items-center justify-between">
         <span className="text-[18px] font-semibold leading-6">Split sheet</span>
-        <button onClick={onClose} aria-label="Close split sheet" className="press flex h-8 w-8 items-center justify-center rounded-ctrl text-muted hover:bg-raised hover:text-ink">
+        <button onClick={onClose} aria-label="Close split sheet" className="press flex h-8 w-8 items-center justify-center rounded-full text-white/60 hover:bg-white/[0.08] hover:text-white">
           <X size={18} strokeWidth={1.5} />
         </button>
       </div>
 
-      <div className="flex gap-1 rounded-ctrl bg-canvas p-1" role="group" aria-label="Presets">
+      <div className="flex gap-1 rounded-full bg-black/25 p-1 shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]" role="group" aria-label="Presets">
         {PRESETS.map(v => {
           const on = prod === v && pub === v
           return (
@@ -45,7 +45,7 @@ export function SplitComposer({ matchId, onClose }: { matchId: string; onClose: 
                 setPub(v)
               }}
               aria-pressed={on}
-              className={`press num h-8 flex-1 rounded-tag font-mono text-[13px] ${on ? 'bg-raised text-ink shadow-top' : 'text-muted hover:text-soft'}`}
+              className={`press num h-8 flex-1 rounded-full font-mono text-[13px] ${on ? 'glass-lens text-white' : 'text-white/50 hover:text-white/80'}`}
             >
               {v}/{100 - v}
             </button>
@@ -72,7 +72,7 @@ export function SplitComposer({ matchId, onClose }: { matchId: string; onClose: 
         })}
       </div>
 
-      <button onClick={submit} className="btn-primary h-12 w-full">
+      <button onClick={submit} className="btn-primary h-12 w-full rounded-full">
         Send split sheet
       </button>
     </motion.div>

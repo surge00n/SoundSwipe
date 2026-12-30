@@ -40,7 +40,11 @@ export default function Onboarding() {
   const role = useStore(s => s.role)
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative mx-auto flex min-h-full max-w-[420px] flex-col border-x border-line bg-canvas">
+      <div className="relative mx-auto flex min-h-full max-w-[420px] flex-col overflow-hidden border-x border-line bg-canvas">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="ambient -right-[20%] top-[8%] h-[34%] w-[70%] bg-pink opacity-[0.14]" />
+          <div className="ambient -left-[25%] bottom-[10%] h-[30%] w-[70%] bg-[#7bdff2] opacity-[0.1]" />
+        </div>
         <AnimatePresence mode="wait" initial={false}>
           {!role ? <PickSide key="pick" /> : <ProfileForm key="form" role={role} />}
         </AnimatePresence>
@@ -83,9 +87,9 @@ function SideCard({ role, onPick }: { role: Role; onPick: (r: Role) => void }) {
   return (
     <button
       onClick={() => onPick(role)}
-      className="press flex w-full items-center gap-4 rounded-card border border-line bg-surface p-3 text-left hover:bg-raised"
+      className="glass press relative flex w-full items-center gap-4 rounded-[28px] p-3 text-left hover:bg-white/[0.04]"
     >
-      <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[8px]">
+      <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[18px]">
         <Artwork style={s.art.style} a={s.art.a} b={s.art.b} ground={s.art.ground} seed={s.art.seed} label={s.label} className="h-full w-full" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -163,14 +167,14 @@ function ProfileForm({ role }: { role: Role }) {
     >
       <div className="flex flex-col gap-4">
         <div className="flex h-10 items-center justify-between">
-          <button onClick={() => useStore.setState({ role: null })} className="press -ml-2 flex h-10 items-center gap-2 rounded-ctrl px-2 text-[13px] text-soft hover:bg-raised hover:text-ink">
+          <button onClick={() => useStore.setState({ role: null })} className="press glass glass-pill relative -ml-1 flex h-9 items-center gap-2 rounded-full pl-2.5 pr-3.5 text-[13px] text-white/80 hover:text-white">
             <ArrowLeft size={16} strokeWidth={1.5} /> Change side
           </button>
           <span className="flex items-center gap-2 text-[13px] text-soft">
             <SideMark side={side.side} /> {side.label}
           </span>
         </div>
-        <div className="h-1 w-full overflow-hidden rounded-full bg-raised" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Profile progress">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10 shadow-[inset_0_1px_1px_rgba(0,0,0,0.4)]" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Profile progress">
           <div className="meter-fill h-full w-full rounded-full bg-pink" style={{ transform: `scaleX(${progress})` }} />
         </div>
       </div>
@@ -199,8 +203,8 @@ function ProfileForm({ role }: { role: Role }) {
           <span className="text-[13px] leading-5 text-soft">{side.files}</span>
           <span className="text-[12px] text-muted">Optional · up to 3, 60s each</span>
         </div>
-        <label className="flex cursor-pointer items-center gap-3 rounded-card border border-dashed border-line p-3 transition-colors duration-150 ease-out hover:bg-surface">
-          <span className="flex h-10 w-10 items-center justify-center rounded-ctrl bg-raised text-soft">
+        <label className="glass relative flex cursor-pointer items-center gap-3 rounded-[24px] p-3 transition-colors duration-150 ease-out hover:bg-white/[0.04]">
+          <span className="glass-lens flex h-10 w-10 items-center justify-center rounded-full text-white/80">
             <Upload size={18} strokeWidth={1.5} />
           </span>
           <span className="flex flex-col">
@@ -216,7 +220,7 @@ function ProfileForm({ role }: { role: Role }) {
               initial={{ opacity: 0, transform: 'translateY(-6px)' }}
               animate={{ opacity: 1, transform: 'translateY(0px)' }}
               transition={{ duration: 0.2, ease: EASE_OUT }}
-              className="flex h-10 items-center justify-between gap-3 rounded-ctrl bg-raised px-3 text-[13px]"
+              className="glass-flat relative flex h-10 items-center justify-between gap-3 rounded-full px-4 text-[13px]"
             >
               <span className="truncate">{u.name}</span>
               <span className="meta">{u.seconds}s</span>
@@ -235,7 +239,7 @@ function ProfileForm({ role }: { role: Role }) {
       </motion.div>
 
       <motion.div {...rise(5)} className="mt-auto flex flex-col gap-2">
-        <button onClick={enter} disabled={!ready} className="btn-primary h-12 w-full justify-between px-5">
+        <button onClick={enter} disabled={!ready} className="btn-primary h-12 w-full justify-between rounded-full px-6">
           Start swiping
           <ArrowRight size={18} strokeWidth={1.5} />
         </button>

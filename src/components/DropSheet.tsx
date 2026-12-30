@@ -45,9 +45,9 @@ export default function DropSheet() {
       {open && (
         <>
           <motion.div
-            className="absolute inset-0 z-40 bg-black"
+            className="absolute inset-0 z-40 bg-black/70"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.6 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setOpen(false)}
@@ -56,7 +56,7 @@ export default function DropSheet() {
             role="dialog"
             aria-modal="true"
             aria-label="Upload a drop"
-            className="absolute inset-x-0 bottom-0 top-4 z-50 flex flex-col overflow-hidden rounded-t-panel border-t border-line bg-surface"
+            className="glass glass-sheet absolute inset-x-0 bottom-0 top-4 z-50 flex flex-col overflow-hidden rounded-t-panel"
             initial={{ transform: 'translateY(100%)' }}
             animate={{ transform: 'translateY(0%)' }}
             exit={{ transform: 'translateY(100%)' }}
@@ -144,16 +144,16 @@ function DropForm({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <div className="flex h-14 shrink-0 items-center justify-between border-b border-line pl-4 pr-2">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/[0.08] pl-5 pr-3">
         <span className="text-[18px] font-semibold leading-6">Upload a drop</span>
-        <button onClick={onClose} aria-label="Close" className="press flex h-10 w-10 items-center justify-center rounded-ctrl text-muted hover:bg-raised hover:text-ink">
+        <button onClick={onClose} aria-label="Close" className="press glass-flat relative flex h-9 w-9 items-center justify-center rounded-full text-white/70 hover:text-white">
           <X size={20} strokeWidth={1.5} />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-4 pb-6 pt-4">
         <div className="flex gap-4">
-          <label className="group relative aspect-square w-[44%] shrink-0 cursor-pointer overflow-hidden rounded-[8px] border border-dashed border-line bg-canvas transition-colors duration-150 ease-out hover:border-ink/20">
+          <label className="group relative aspect-square w-[44%] shrink-0 cursor-pointer overflow-hidden rounded-[22px] border border-dashed border-white/15 bg-black/25 transition-colors duration-150 ease-out hover:border-white/30">
             {coverPreview ? (
               <img src={coverPreview} alt="Cover" className="h-full w-full object-cover" />
             ) : generated ? (
@@ -170,10 +170,10 @@ function DropForm({ onClose }: { onClose: () => void }) {
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
             <p className="text-[13px] leading-5 text-soft">Pick a square image, or generate a sleeve if you don't have one yet.</p>
             <div className="flex flex-col gap-2">
-              <button onClick={generateCover} className="btn-ghost h-10 w-full text-[13px]">
+              <button onClick={generateCover} className="btn-ghost h-10 w-full rounded-full text-[13px]">
                 <Shuffle size={16} strokeWidth={1.5} /> Generate cover
               </button>
-              <label className="btn-ghost h-10 w-full cursor-pointer text-[13px]">
+              <label className="btn-ghost h-10 w-full cursor-pointer rounded-full text-[13px]">
                 <Music2 size={16} strokeWidth={1.5} /> {audio ? 'Replace audio' : 'Upload audio'}
                 <input type="file" accept="audio/mpeg,audio/wav,audio/x-wav,.mp3,.wav" className="sr-only" onChange={e => onAudio(e.target.files?.[0])} />
               </label>
@@ -182,7 +182,7 @@ function DropForm({ onClose }: { onClose: () => void }) {
         </div>
 
         {audio && (
-          <div className="flex h-10 items-center justify-between gap-3 rounded-ctrl bg-raised px-3 text-[13px]">
+          <div className="glass-flat relative flex h-10 items-center justify-between gap-3 rounded-full px-4 text-[13px]">
             <span className="truncate">{audio.name}</span>
             <span className="meta">{audio.seconds}s</span>
           </div>
@@ -206,13 +206,13 @@ function DropForm({ onClose }: { onClose: () => void }) {
                   <option key={r}>{r}</option>
                 ))}
               </select>
-              <div className="flex h-10 shrink-0 gap-1 rounded-ctrl bg-canvas p-1" role="group" aria-label="Mode">
+              <div className="flex h-11 shrink-0 gap-1 rounded-full bg-black/25 p-1 shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]" role="group" aria-label="Mode">
                 {(['MIN', 'MAJ'] as const).map(m => (
                   <button
                     key={m}
                     onClick={() => setMode(m)}
                     aria-pressed={mode === m}
-                    className={`press rounded-tag px-2 text-[13px] ${mode === m ? 'bg-raised text-ink shadow-top' : 'text-muted hover:text-soft'}`}
+                    className={`press rounded-full px-2.5 text-[13px] ${mode === m ? 'glass-lens text-white' : 'text-white/50 hover:text-white/80'}`}
                   >
                     {m === 'MIN' ? 'Minor' : 'Major'}
                   </button>
@@ -233,7 +233,7 @@ function DropForm({ onClose }: { onClose: () => void }) {
         {error && <span className="text-[13px] text-negative">{error}</span>}
 
         <div className="mt-auto flex flex-col gap-2 pt-2">
-          <button onClick={submit} disabled={!ready} className="btn-primary h-12 w-full">
+          <button onClick={submit} disabled={!ready} className="btn-primary h-12 w-full rounded-full">
             Publish drop
           </button>
           {!ready && <span className="text-center text-[13px] text-muted">Missing: {missing.join(', ')}</span>}
@@ -256,8 +256,8 @@ export function GenrePicker({ tags, onToggle }: { tags: string[]; onToggle: (g: 
             onClick={() => onToggle(g)}
             disabled={full}
             aria-pressed={on}
-            className={`press flex h-8 items-center gap-1 rounded-ctrl border px-3 text-[13px] disabled:opacity-40 ${
-              on ? 'border-pink/50 bg-pink/15 text-ink' : 'border-line bg-surface text-soft hover:bg-raised hover:text-ink'
+            className={`press flex h-8 items-center gap-1 rounded-full border px-3 text-[13px] disabled:opacity-40 ${
+              on ? 'border-pink/50 bg-pink/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]' : 'border-white/10 bg-white/[0.05] text-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-white/[0.09] hover:text-white'
             }`}
           >
             {on && <Check size={14} strokeWidth={2} className="text-pink" />}
