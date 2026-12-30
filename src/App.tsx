@@ -47,6 +47,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative mx-auto flex h-[100dvh] max-w-[420px] flex-col overflow-hidden border-x border-line bg-canvas">
+        {view !== 'deck' && <AmbientLight />}
         {!fullScreen && (
           <header className="relative z-30 flex h-14 shrink-0 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)]">
             <Logo />
@@ -90,6 +91,16 @@ export default function App() {
         <ClipViewer />
       </div>
     </MotionConfig>
+  )
+}
+
+/** Soft light behind the glass on every page except the Cave, where the cover sets the color. */
+function AmbientLight() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="ambient -right-[20%] top-[6%] h-[38%] w-[70%] bg-pink opacity-[0.12]" />
+      <div className="ambient -left-[25%] top-[48%] h-[34%] w-[70%] bg-[#7bdff2] opacity-[0.09]" />
+    </div>
   )
 }
 

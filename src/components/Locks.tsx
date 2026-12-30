@@ -31,16 +31,16 @@ export default function Locks() {
       </div>
 
       {matches.length === 0 && (
-        <div className="flex flex-col items-center gap-4 rounded-card border border-dashed border-line px-6 py-12 text-center">
+        <div className="glass relative flex flex-col items-center gap-4 rounded-panel px-6 py-12 text-center">
           <p className="max-w-[280px] text-[15px] leading-[22px] text-soft">No locks yet. Swipe left on a drop you like. If they like you back, the room opens here.</p>
-          <button onClick={() => go('deck')} className="btn-primary h-11 px-5">
+          <button onClick={() => go('deck')} className="btn-primary h-11 rounded-full px-5">
             Go to the Cave
           </button>
         </div>
       )}
 
       {matches.length > 0 && (
-        <ul className="-mx-2 flex flex-col">
+        <ul className="glass relative flex flex-col gap-1 rounded-panel p-2">
           {matches.map(m => {
             const p = byId(m.id)
             if (!p) return null
@@ -54,8 +54,8 @@ export default function Locks() {
                 : { text: 'In session', dot: 'bg-muted' }
             return (
               <li key={m.id}>
-                <button onClick={() => openChat(m.id)} className="flex w-full items-center gap-3 rounded-card p-2 text-left transition-colors duration-150 ease-out hover:bg-surface">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[8px]">
+                <button onClick={() => openChat(m.id)} className="relative z-[2] flex w-full items-center gap-3 rounded-[26px] p-2 text-left transition-colors duration-150 ease-out hover:bg-white/[0.06]">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[18px]">
                     <Artwork style={p.art.style} a={p.art.a} b={p.art.b} ground={p.art.ground} seed={p.drop * 31} label={p.name} className="h-full w-full" />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">

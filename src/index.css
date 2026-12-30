@@ -47,7 +47,7 @@ body,
 
 @layer components {
   .card {
-    @apply rounded-card border border-line bg-surface;
+    @apply rounded-card;
   }
   .label {
     @apply text-[12px] leading-4 text-muted;
@@ -60,10 +60,12 @@ body,
     font-variant-numeric: tabular-nums;
   }
   .tag {
-    @apply inline-flex h-6 items-center rounded-tag bg-raised px-2 text-[12px] text-soft;
+    @apply inline-flex h-6 items-center rounded-full border border-white/10 bg-white/[0.06] px-2.5 text-[12px] text-white/75;
   }
   .field {
-    @apply h-10 w-full rounded-ctrl border border-line bg-raised px-3 text-[15px] text-ink outline-none placeholder:text-muted;
+    @apply h-11 w-full rounded-ctrl border border-white/10 px-3.5 text-[15px] text-ink outline-none placeholder:text-white/35;
+    background: rgba(0, 0, 0, 0.22);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
     transition: border-color 150ms var(--ease-out);
   }
   textarea.field {
@@ -97,19 +99,23 @@ body,
       opacity 150ms var(--ease-out);
   }
   .btn-primary {
-    @apply btn bg-pink text-canvas;
+    @apply btn bg-pink text-white;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.15), 0 10px 28px -6px rgba(255, 34, 122, 0.45);
   }
   .btn-primary:disabled {
-    @apply bg-raised text-muted opacity-100;
+    @apply bg-raised text-white/40 opacity-100;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
   .btn-ghost {
-    @apply btn border border-line bg-raised text-ink shadow-top;
+    @apply btn border border-white/10 text-ink;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+    box-shadow: var(--glass-meniscus);
   }
   .btn-paper {
     @apply btn bg-paper-ink text-paper;
   }
   .keycap {
-    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] border border-line bg-surface px-1 font-mono text-[11px] text-muted;
+    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded-[6px] border border-white/10 bg-white/[0.06] px-1 font-mono text-[11px] text-white/55;
   }
   .ticket {
     -webkit-mask:
@@ -157,6 +163,33 @@ body,
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(10, 10, 16, 0.55) 100%);
   box-shadow: var(--glass-meniscus), 0 6px 18px rgba(0, 0, 0, 0.3);
 }
+/* Same fill, rim and meniscus without the backdrop blur: for rows and chips nested inside a glass panel. */
+.glass-flat {
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.035) 100%);
+  box-shadow: var(--glass-meniscus);
+}
+.glass-flat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-edge);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* A sheet rising over content: denser glass so the page behind stays a blur. */
+.glass-sheet {
+  background: linear-gradient(180deg, rgba(40, 40, 52, 0.62) 0%, rgba(14, 14, 20, 0.86) 100%);
+}
+
 /* Lens: the lit inner capsule for the active tab or side. */
 .glass-lens {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
@@ -171,7 +204,8 @@ body,
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass {
+  .glass,
+  .glass-sheet {
     background: var(--glass-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -211,7 +245,7 @@ input[type='range'].split-range {
   appearance: none;
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #ededed var(--p), #2b2b2e var(--p));
+  background: linear-gradient(90deg, #ffffff var(--p), rgba(255, 255, 255, 0.14) var(--p));
   touch-action: none;
 }
 input[type='range'].split-range::-webkit-slider-thumb {
@@ -220,7 +254,7 @@ input[type='range'].split-range::-webkit-slider-thumb {
   height: 20px;
   border-radius: 10px;
   background: #ededed;
-  border: 4px solid #19191b;
+  border: 4px solid #1c1c26;
   box-shadow: 0 0 0 1px rgba(237, 237, 237, 0.2);
 }
 input[type='range'].split-range::-moz-range-thumb {
@@ -228,7 +262,7 @@ input[type='range'].split-range::-moz-range-thumb {
   height: 12px;
   border-radius: 6px;
   background: #ededed;
-  border: 4px solid #19191b;
+  border: 4px solid #1c1c26;
 }
 
 @media (prefers-reduced-motion: reduce) {

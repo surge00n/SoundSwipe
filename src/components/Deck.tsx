@@ -167,18 +167,18 @@ function EmptyCrate() {
   const name = REGIONS.find(r => r.code === region)?.name
   const local = region !== 'INTL'
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-4 rounded-panel border border-dashed border-line px-8 text-center">
+    <div className="glass relative flex h-full flex-col items-center justify-center gap-4 rounded-[34px] px-8 text-center">
       <h3 className="text-[22px] font-semibold leading-7">{local ? `No more drops in ${name}` : 'You heard every drop'}</h3>
       <p className="max-w-[260px] text-[15px] leading-[22px] text-soft">
         {local ? 'Widen the search to every country, or revisit the ones you passed on.' : 'Revisit the ones you passed on, or check back later for new drops.'}
       </p>
       <div className="flex flex-col gap-2 pt-2">
         {local && (
-          <button onClick={() => setRegion('INTL')} className="btn-primary h-11 px-5">
+          <button onClick={() => setRegion('INTL')} className="btn-primary h-11 rounded-full px-5">
             Show international
           </button>
         )}
-        <button onClick={clearPasses} className="btn-ghost h-11 px-5">
+        <button onClick={clearPasses} className="btn-ghost h-11 rounded-full px-5">
           Revisit passes
         </button>
       </div>

@@ -69,8 +69,8 @@ export function Fact({ label, value, mono = true, className = '' }: { label: str
 /** Header for full screen views: back button and a title. */
 export function BackBar({ label, onBack, children }: { label: string; onBack: () => void; children?: ReactNode }) {
   return (
-    <div className="flex h-14 shrink-0 items-center gap-2 border-b border-line px-2">
-      <button onClick={onBack} className="press flex h-10 items-center gap-2 rounded-ctrl px-2 text-[15px] text-ink hover:bg-raised">
+    <div className="glass relative z-10 mx-3 mt-2 flex h-12 shrink-0 items-center gap-2 self-start rounded-full p-1">
+      <button onClick={onBack} className="press relative z-[2] flex h-10 items-center gap-2 rounded-full pl-2.5 pr-4 text-[15px] text-white hover:bg-white/[0.08]">
         <ArrowLeft size={18} strokeWidth={1.5} />
         {label}
       </button>

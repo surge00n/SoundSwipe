@@ -35,9 +35,9 @@ export default function PeerProfile() {
       {back}
       <div className="flex flex-1 flex-col gap-8 overflow-y-auto px-4 pb-8 pt-6">
         <div className="flex flex-col items-center gap-4 text-center">
-          <div className="h-40 w-40 overflow-hidden rounded-[8px] shadow-float">
+          <div className="glass relative rounded-[30px] p-2.5"><div className="h-40 w-40 overflow-hidden rounded-[20px]">
             <Artwork style={p.art.style} a={p.art.a} b={p.art.b} ground={p.art.ground} seed={p.drop * 31} label={p.name} className="h-full w-full" />
-          </div>
+          </div></div>
           <div className="flex flex-col items-center gap-1">
             <h1 className="text-[28px] font-semibold leading-8">{p.name}</h1>
             <span className="text-[13px] leading-5 text-soft">
@@ -58,7 +58,7 @@ export default function PeerProfile() {
         )}
 
         {other && (
-          <div className="flex flex-col gap-1 rounded-card border border-line bg-surface p-4">
+          <div className="glass relative flex flex-col gap-1 rounded-card p-4">
             <span className="label">Other socials</span>
             <p className="whitespace-pre-line break-words text-[15px] leading-[22px]">{other}</p>
           </div>
